@@ -29,6 +29,13 @@
 	--radius: 10px;
 }
 
+/* Celular acostado: el alto manda, no el ancho. */
+@media (max-height: 500px) {
+	:root {
+		--header-height: 64px;
+	}
+}
+
 *,
 *::before,
 *::after {

@@ -1,0 +1,228 @@
+---
+import logoUrl from '../assets/rotec-blanco-sin-fondo.svg?url';
+---
+
+<script is:inline>
+	if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		document.documentElement.classList.add('intro-js');
+		if (!location.hash) {
+			history.scrollRestoration = 'manual';
+			window.scrollTo(0, 0);
+		}
+	}
+</script>
+
+<section class="logo-intro" data-logo-intro aria-label="Introducción de marca ROTEC Technologies">
+	<canvas class="logo-intro__canvas" data-ring-canvas aria-hidden="true"></canvas>
+	<div class="logo-intro__vignette" aria-hidden="true"></div>
+	<div
+		class="logo-intro__mark"
+		data-ring-logo
+		role="img"
+		aria-label="ROTEC Technologies"
+		style={`--logo-url: url("${logoUrl}")`}
+	>
+		<div class="logo-intro__layer logo-intro__layer--metal">
+			<div class="logo-intro__glyphs logo-intro__glyphs--metal" data-logo-metal></div>
+		</div>
+		<div class="logo-intro__layer logo-intro__layer--lit">
+			<div class="logo-intro__glyphs logo-intro__glyphs--lit" data-logo-lit></div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const root = document.querySelector<HTMLElement>('[data-logo-intro]');
+	const canvas = root?.querySelector<HTMLCanvasElement>('[data-ring-canvas]');
+	const mark = root?.querySelector<HTMLElement>('[data-ring-logo]');
+	const metal = root?.querySelector<HTMLElement>('[data-logo-metal]');
+	const lit = root?.querySelector<HTMLElement>('[data-logo-lit]');
+
+	const showFinalLogo = () => {
+		document.documentElement.classList.remove('intro-js');
+	};
+
+	const collapseIntro = () => {
+		document.documentElement.classList.add('intro-done');
+	};
+
+	if (!canvas || !mark || !metal || !lit) {
+		showFinalLogo();
+	} else if (!document.documentElement.classList.contains('intro-js')) {
+		showFinalLogo();
+	} else {
+		let destroy: (() => void) | undefined;
+
+		import('./RingScene')
+			.then(({ mountRingScene }) => {
+				destroy = mountRingScene(canvas, { mark, metal, lit }, showFinalLogo, collapseIntro).destroy;
+			})
+			.catch(showFinalLogo);
+
+		window.addEventListener('pagehide', () => destroy?.(), { once: true });
+	}
+</script>
+
+<style>
+	/*
+	 * Sin clases (sin JS, reduced motion o fallback) se ve directamente el estado final:
+	 * header visible y banner reducido. Mientras corre la animación (intro-js sin intro-done)
+	 * el banner ocupa toda la pantalla y el header espera escondido arriba.
+	 */
+	:global(:root) {
+		--intro-collapsed-height: 62svh;
+		--intro-collapsed-min-height: 320px;
+		--intro-logo-width: min(80vw, 150svh);
+		--intro-logo-collapsed-width: min(56vw, 80svh);
+		--intro-collapse-duration: 0.9s;
+		--intro-collapse-ease: cubic-bezier(0.65, 0, 0.35, 1);
+	}
+
+	/* Vertical (celulares): banner más bajo y logo más ancho para que no quede perdido. */
+	@media (max-aspect-ratio: 4 / 5) {
+		:global(:root) {
+			--intro-collapsed-height: 46svh;
+			--intro-logo-width: 84vw;
+			--intro-logo-collapsed-width: 72vw;
+		}
+	}
+
+	/* Horizontal con poca altura (celular acostado): se limita por alto. */
+	@media (max-height: 500px) and (min-aspect-ratio: 4 / 3) {
+		:global(:root) {
+			--intro-collapsed-height: calc(100svh - var(--header-height));
+			--intro-collapsed-min-height: 0px;
+			--intro-logo-width: min(70vw, 120svh);
+			--intro-logo-collapsed-width: min(50vw, 90svh);
+		}
+	}
+
+	.logo-intro {
+		position: relative;
+		width: 100%;
+		height: var(--intro-collapsed-height);
+		min-height: var(--intro-collapsed-min-height);
+		overflow: hidden;
+		overflow-anchor: none;
+		background: radial-gradient(ellipse 75% 65% at 50% 45%, #121a22 0%, #0c1218 55%, #080c10 100%);
+		transition:
+			height var(--intro-collapse-duration) var(--intro-collapse-ease),
+			margin-top var(--intro-collapse-duration) var(--intro-collapse-ease);
+	}
+
+	/* El header es sticky y va antes del banner: se le suma el borde de 1px a su alto. */
+	:global(html.intro-js:not(.intro-done)) .logo-intro {
+		height: 100svh;
+		min-height: 0;
+		margin-top: calc(-1 * var(--header-height) - 1px);
+	}
+
+	:global(.site-header) {
+		transition:
+			transform var(--intro-collapse-duration) var(--intro-collapse-ease),
+			opacity var(--intro-collapse-duration) ease;
+	}
+
+	:global(html.intro-js:not(.intro-done) .site-header) {
+		transform: translateY(-100%);
+		opacity: 0;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.logo-intro,
+		.logo-intro__mark,
+		:global(.site-header) {
+			transition: none;
+		}
+	}
+
+	.logo-intro__canvas {
+		display: none;
+		width: 100%;
+		height: 100%;
+	}
+
+	:global(html.intro-js) .logo-intro__canvas {
+		display: block;
+	}
+
+	.logo-intro__vignette {
+		pointer-events: none;
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(
+			ellipse 75% 65% at 50% 45%,
+			rgb(255 255 255 / 0.03) 0%,
+			transparent 45%,
+			rgb(0 0 0 / 0.5) 100%
+		);
+	}
+
+	.logo-intro__mark {
+		--glow: 0.75;
+		pointer-events: none;
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: var(--intro-logo-collapsed-width);
+		aspect-ratio: 792 / 392;
+		transform: translate(-50%, -50%);
+		transition:
+			width var(--intro-collapse-duration) var(--intro-collapse-ease),
+			top var(--intro-collapse-duration) var(--intro-collapse-ease);
+	}
+
+	:global(html.intro-js) .logo-intro__mark {
+		--glow: 0;
+	}
+
+	:global(html.intro-js:not(.intro-done)) .logo-intro__mark {
+		top: 46%;
+		width: var(--intro-logo-width);
+	}
+
+	.logo-intro__layer {
+		position: absolute;
+		inset: 0;
+	}
+
+	/* El filter va en el contenedor: si estuviera en el elemento con máscara, la máscara recortaría la sombra. */
+	.logo-intro__layer--metal {
+		filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.7)) drop-shadow(0 0 1px rgb(255 255 255 / 0.12));
+	}
+
+	.logo-intro__layer--lit {
+		filter:
+			drop-shadow(0 0 calc(var(--glow) * 3px) rgb(255 255 255 / calc(var(--glow) * 0.95)))
+			drop-shadow(0 0 calc(var(--glow) * 14px) rgb(255 255 255 / calc(var(--glow) * 0.55)))
+			drop-shadow(0 0 calc(var(--glow) * 40px) rgb(190 210 255 / calc(var(--glow) * 0.3)));
+	}
+
+	.logo-intro__glyphs {
+		position: absolute;
+		inset: 0;
+		-webkit-mask: var(--logo-url) center / 100% 100% no-repeat;
+		mask: var(--logo-url) center / 100% 100% no-repeat;
+	}
+
+	.logo-intro__glyphs--metal {
+		opacity: 0;
+		background: linear-gradient(
+			180deg,
+			#6b737d 0%,
+			#3a414a 38%,
+			#22272e 52%,
+			#4b535d 70%,
+			#2a3037 100%
+		);
+	}
+
+	.logo-intro__glyphs--lit {
+		opacity: 1;
+		background: linear-gradient(180deg, #ffffff 0%, #eef3ff 100%);
+	}
+
+	:global(html.intro-js) .logo-intro__glyphs--lit {
+		opacity: 0;
+	}
+</style>

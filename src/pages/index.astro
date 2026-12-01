@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import LogoIntro from '../components/LogoIntro.astro';
 
 const focusAreas = [
 	{
@@ -32,6 +33,7 @@ const focusAreas = [
 ---
 
 <Layout>
+	<LogoIntro slot="banner" />
 	<section class="hero">
 		<div class="container hero-inner">
 			<p class="eyebrow">Automatización para pymes</p>
