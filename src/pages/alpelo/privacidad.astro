@@ -1,0 +1,152 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { legal } from '../../data/legal';
+
+const sections = {
+	responsable: '1. Responsable del tratamiento',
+	datos: '2. Datos que tratamos',
+	finalidades: '3. Para qué los usamos',
+	terceros: '4. Con quién los compartimos',
+	cookies: '5. Cookies',
+	derechos: '6. Tus derechos',
+	'ejercer-derechos': '7. Cómo ejercerlos',
+	eliminacion: '8. Eliminación de tus datos',
+	conservacion: '9. Cuánto tiempo los conservamos',
+	seguridad: '10. Seguridad',
+	menores: '11. Menores de edad',
+	vigencia: '12. Cambios y vigencia',
+};
+---
+
+<LegalLayout
+	title="Política de privacidad de AlPelo"
+	heading="Política de privacidad y tratamiento de datos de AlPelo"
+	sections={sections}
+>
+	<p>
+		AlPelo es un servicio para agendar citas por WhatsApp en barberías, peluquerías, estéticas y
+		negocios similares de Colombia. Esta política explica qué datos personales tratamos, para qué y
+		cómo puedes ejercer tus derechos, según la Ley 1581 de 2012 y sus normas reglamentarias.
+	</p>
+
+	<h2 id="responsable">{sections.responsable}</h2>
+	<p>
+		{legal.responsible}, que opera con los nombres ROTEC Technologies y AlPelo. Domicilio:{' '}
+		{legal.city}, Colombia. Correo para temas de datos personales:{' '}
+		<a href={`mailto:${legal.email}`}>{legal.email}</a>.
+	</p>
+
+	<h2 id="datos">{sections.datos}</h2>
+	<ul>
+		<li>
+			<strong>Si nos escribes o agendas una cita:</strong> tu número, identificador y nombre de perfil
+			de WhatsApp; tu nombre; tu correo, si decides darlo; los mensajes que nos envías y el estado de
+			entrega y lectura de los que te enviamos; los datos de tus citas (negocio, profesional, servicio,
+			fecha, hora, precio y estado), y los negocios donde te has atendido.
+		</li>
+		<li>
+			<strong>Si trabajas en un negocio que usa AlPelo:</strong> nombre, correo, teléfono, contraseña
+			protegida de forma que no podemos leerla, horarios y ausencias, fecha de último acceso, intentos
+			fallidos de ingreso y navegador o dispositivo que usas. Del negocio, también sus teléfonos y los
+			pagos de su plan.
+		</li>
+		<li>
+			<strong>Registro de tu autorización:</strong> la fecha, el canal y la versión de esta política que
+			aceptaste.
+		</li>
+	</ul>
+	<p>
+		Cuando nos escribes por WhatsApp recibimos y guardamos tu mensaje y tus datos de perfil desde el
+		primer contacto, para poder responderte. Para agendar te pedimos además tu autorización expresa.
+	</p>
+	<p>No pedimos datos sensibles, como los de salud. Por favor, no los envíes por el chat.</p>
+
+	<h2 id="finalidades">{sections.finalidades}</h2>
+	<ul>
+		<li>Responderte y agendar, confirmar, cambiar o cancelar tus citas.</li>
+		<li>Enviarte por WhatsApp confirmaciones, recordatorios y avisos sobre ellas.</li>
+		<li>Darle al negocio la información necesaria para atenderte.</li>
+		<li>Administrar las cuentas de los negocios, cobrar el servicio y dar soporte.</li>
+		<li>Mantener la seguridad y corregir fallas.</li>
+		<li>Cumplir obligaciones legales.</li>
+	</ul>
+	<p>No vendemos tus datos ni los usamos para enviarte publicidad.</p>
+
+	<h2 id="terceros">{sections.terceros}</h2>
+	<ul>
+		<li>
+			<strong>El negocio donde agendas,</strong> que recibe los datos necesarios para atender tu cita.
+			Un negocio no puede ver las citas que tienes en otro.
+		</li>
+		<li>
+			<strong>Meta Platforms,</strong> que opera WhatsApp, por donde se envían y reciben los mensajes y
+			el formulario de la cita.
+		</li>
+		<li>
+			<strong>Proveedores de tecnología</strong> que alojan y operan el servicio por encargo nuestro.
+		</li>
+		<li><strong>Autoridades,</strong> cuando la ley lo exija.</li>
+	</ul>
+	<p>Algunos de estos terceros pueden tratar los datos fuera de Colombia.</p>
+
+	<h2 id="cookies">{sections.cookies}</h2>
+	<p>
+		El panel para negocios usa solo cookies técnicas, necesarias para mantener la sesión iniciada. No
+		usamos cookies de publicidad ni de seguimiento.
+	</p>
+
+	<h2 id="derechos">{sections.derechos}</h2>
+	<ul>
+		<li>Conocer, actualizar y rectificar tus datos.</li>
+		<li>Pedir prueba de la autorización que nos diste.</li>
+		<li>Saber qué uso les hemos dado.</li>
+		<li>
+			Revocar la autorización o pedir que los eliminemos, cuando no exista un deber legal o contractual
+			de conservarlos.
+		</li>
+		<li>Acceder gratis a tus datos.</li>
+		<li>Presentar quejas ante la Superintendencia de Industria y Comercio.</li>
+	</ul>
+
+	<h2 id="ejercer-derechos">{sections['ejercer-derechos']}</h2>
+	<p>
+		Escribe a <a href={`mailto:${legal.email}`}>{legal.email}</a> con tu nombre, el número de WhatsApp
+		con el que usas AlPelo y lo que solicitas. Podemos pedirte que confirmes tu identidad.
+	</p>
+	<ul>
+		<li>
+			<strong>Consultas:</strong> respondemos en máximo 10 días hábiles. Si no es posible, te avisamos
+			el motivo y respondemos en máximo 5 días hábiles más.
+		</li>
+		<li>
+			<strong>Reclamos,</strong> incluida la corrección o eliminación: respondemos en máximo 15 días
+			hábiles. Si no es posible, te avisamos el motivo y respondemos en máximo 8 días hábiles más.
+		</li>
+	</ul>
+
+	<h2 id="eliminacion">{sections.eliminacion}</h2>
+	<p>Sigue los pasos de <a href="/alpelo/eliminar-datos">Cómo eliminar tus datos</a>.</p>
+
+	<h2 id="conservacion">{sections.conservacion}</h2>
+	<p>
+		Mientras sean necesarios para las finalidades de esta política o para cumplir obligaciones legales.
+	</p>
+
+	<h2 id="seguridad">{sections.seguridad}</h2>
+	<p>
+		Aplicamos medidas técnicas y administrativas razonables para evitar el acceso, la pérdida o el uso
+		no autorizado de los datos. Ningún sistema es completamente infalible.
+	</p>
+
+	<h2 id="menores">{sections.menores}</h2>
+	<p>
+		El servicio está dirigido a mayores de edad. Las citas para un menor las debe agendar su padre,
+		madre o representante legal.
+	</p>
+
+	<h2 id="vigencia">{sections.vigencia}</h2>
+	<p>
+		Publicaremos en esta página cualquier cambio. Si es sustancial, lo comunicaremos y pediremos una
+		nueva autorización cuando corresponda. Esta política rige desde el {legal.updatedAt.label}.
+	</p>
+</LegalLayout>

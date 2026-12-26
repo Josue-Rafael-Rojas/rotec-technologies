@@ -1,0 +1,97 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { legal } from '../../data/legal';
+
+const sections = {
+	'que-es': '1. Qué es AlPelo',
+	'quien-presta': '2. Quién presta el servicio de tu cita',
+	clientes: '3. Si agendas una cita',
+	negocios: '4. Si tienes un negocio',
+	'usos-no-permitidos': '5. Usos no permitidos',
+	disponibilidad: '6. Disponibilidad',
+	responsabilidad: '7. Responsabilidad',
+	'datos-personales': '8. Datos personales',
+	cambios: '9. Cambios y ley aplicable',
+	contacto: '10. Contacto',
+};
+---
+
+<LegalLayout
+	title="Condiciones del servicio de AlPelo"
+	heading="Condiciones del servicio de AlPelo"
+	sections={sections}
+>
+	<p>
+		Estas condiciones regulan el uso de AlPelo, operado por {legal.responsible}, que opera con
+		los nombres ROTEC Technologies y AlPelo, con domicilio en {legal.city}, Colombia. Al usar el servicio
+		las aceptas.
+	</p>
+
+	<h2 id="que-es">{sections['que-es']}</h2>
+	<p>
+		Una herramienta para agendar citas por WhatsApp con negocios de belleza y cuidado personal, y un
+		panel para que esos negocios administren su agenda.
+	</p>
+
+	<h2 id="quien-presta">{sections['quien-presta']}</h2>
+	<p>
+		El corte, tratamiento o servicio lo presta el negocio que elegiste, no AlPelo. El negocio responde
+		por su calidad, sus precios, sus horarios y su atención.
+	</p>
+
+	<h2 id="clientes">{sections.clientes}</h2>
+	<ul>
+		<li>Debes ser mayor de edad y dar datos verdaderos.</li>
+		<li>Una hora elegida solo queda agendada cuando recibes la confirmación.</li>
+		<li>
+			Cada negocio define hasta cuándo puedes cancelar o cambiar tu cita. Si no puedes hacerlo por
+			WhatsApp, comunícate con el negocio.
+		</li>
+		<li>AlPelo no te cobra por agendar. Tu operador puede cobrarte el uso de datos.</li>
+	</ul>
+
+	<h2 id="negocios">{sections.negocios}</h2>
+	<ul>
+		<li>
+			Eres responsable de mantener correctos tus servicios, precios y horarios, y de cuidar tus claves
+			de acceso.
+		</li>
+		<li>
+			Debes usar los datos de los clientes solo para atender sus citas y cumplir la ley de protección de
+			datos.
+		</li>
+		<li>El precio y las condiciones de tu plan son los que acordemos contigo.</li>
+	</ul>
+
+	<h2 id="usos-no-permitidos">{sections['usos-no-permitidos']}</h2>
+	<p>
+		No puedes usar AlPelo para enviar publicidad no solicitada, suplantar a otra persona, crear citas
+		falsas, afectar el funcionamiento del servicio ni realizar actividades ilegales. Podemos suspender
+		el acceso de quien lo haga.
+	</p>
+
+	<h2 id="disponibilidad">{sections.disponibilidad}</h2>
+	<p>
+		Trabajamos para que el servicio funcione de forma continua, pero puede tener interrupciones, por
+		mantenimiento o por fallas de terceros como WhatsApp. AlPelo es independiente de WhatsApp y de Meta,
+		y no está patrocinado ni avalado por ellos.
+	</p>
+
+	<h2 id="responsabilidad">{sections.responsabilidad}</h2>
+	<p>
+		Respondemos según la ley colombiana. Nada de estas condiciones limita los derechos que la ley te da
+		como consumidor.
+	</p>
+
+	<h2 id="datos-personales">{sections['datos-personales']}</h2>
+	<p>Tratamos tus datos según nuestra <a href="/alpelo/privacidad">Política de privacidad</a>.</p>
+
+	<h2 id="cambios">{sections.cambios}</h2>
+	<p>
+		Podemos actualizar estas condiciones y publicaremos la nueva versión en esta página. Se rigen por
+		las leyes de Colombia.
+	</p>
+
+	<h2 id="contacto">{sections.contacto}</h2>
+	<p><a href={`mailto:${legal.email}`}>{legal.email}</a></p>
+</LegalLayout>
