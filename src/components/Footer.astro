@@ -1,5 +1,6 @@
 ---
 import BrandLogo from './BrandLogo.astro';
+import { legal, legalPages } from '../data/legal';
 
 const currentYear = new Date().getFullYear();
 
@@ -7,17 +8,19 @@ const footerColumns = [
 	{
 		title: 'Soluciones',
 		links: [
-			{ href: '#nomina', label: 'Automatización de nómina' },
-			{ href: '#ia-whatsapp', label: 'Flujos de IA en WhatsApp' },
+			{ href: '/#nomina', label: 'Automatización de nómina' },
+			{ href: '/#ia-whatsapp', label: 'Flujos de IA en WhatsApp' },
 		],
 	},
 	{
 		title: 'Empresa',
-		links: [{ href: '#nosotros', label: 'Nosotros' }],
+		links: [{ href: '/#nosotros', label: 'Nosotros' }],
+	},
+	{
+		title: 'Legal AlPelo',
+		links: legalPages,
 	},
 ];
-
-const contactEmail = 'rotectechnologies@gmail.com';
 ---
 
 <footer class="site-footer">
@@ -44,7 +47,7 @@ const contactEmail = 'rotectechnologies@gmail.com';
 
 	<div class="container footer-bottom">
 		<p>© {currentYear} ROTEC Technologies. Todos los derechos reservados.</p>
-		<a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+		<a href={`mailto:${legal.email}`}>{legal.email}</a>
 	</div>
 </footer>
 
@@ -61,7 +64,7 @@ const contactEmail = 'rotectechnologies@gmail.com';
 
 	.footer-grid {
 		display: grid;
-		grid-template-columns: 2fr repeat(2, 1fr);
+		grid-template-columns: 2fr repeat(3, 1fr);
 		gap: 48px;
 		padding-bottom: 48px;
 	}

@@ -1,0 +1,52 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { legal } from '../../data/legal';
+
+const sections = {
+	pasos: 'Cómo pedirlo',
+	'que-eliminamos': 'Qué eliminamos',
+	'que-conservamos': 'Qué podemos conservar',
+};
+
+const subject = 'Eliminar mis datos';
+const deletionMailto = `mailto:${legal.email}?subject=${encodeURIComponent(subject)}`;
+---
+
+<LegalLayout
+	title="Cómo eliminar tus datos de AlPelo"
+	heading="Cómo eliminar tus datos de AlPelo"
+	sections={sections}
+>
+	<p>
+		Puedes pedir en cualquier momento que eliminemos los datos personales que tenemos sobre ti.
+	</p>
+
+	<h2 id="pasos">{sections.pasos}</h2>
+	<ol>
+		<li>
+			Envía un correo a <a href={deletionMailto}>{legal.email}</a> con el asunto{' '}
+			<strong>"{subject}"</strong>.
+		</li>
+		<li>Incluye tu nombre y el número de WhatsApp con el que usas AlPelo.</li>
+		<li>Si hace falta, te pediremos confirmar que ese número es tuyo.</li>
+		<li>
+			Te responderemos en máximo 15 días hábiles y te avisaremos cuando terminemos. Si necesitamos más
+			tiempo, te diremos el motivo y responderemos en máximo 8 días hábiles más.
+		</li>
+	</ol>
+	<a class="btn btn-primary" href={deletionMailto}>Escribir el correo</a>
+
+	<h2 id="que-eliminamos">{sections['que-eliminamos']}</h2>
+	<p>
+		Tu nombre, número, identificador y perfil de WhatsApp, tu correo si lo diste, tus mensajes y la
+		relación entre tus citas y tu identidad.
+	</p>
+
+	<h2 id="que-conservamos">{sections['que-conservamos']}</h2>
+	<p>Solo lo que la ley nos obligue a guardar y por el tiempo que exija.</p>
+	<p>
+		Eliminar tus datos de AlPelo no borra la conversación de tu WhatsApp ni tu cuenta de WhatsApp. Si
+		tienes una cita pendiente, cancélala antes con el negocio.
+	</p>
+	<p>Más información en nuestra <a href="/alpelo/privacidad">Política de privacidad</a>.</p>
+</LegalLayout>
